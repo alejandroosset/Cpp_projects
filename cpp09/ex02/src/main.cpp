@@ -6,7 +6,7 @@
 /*   By: aosset-o <aosset-o@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/21 18:57:51 by aosset-o          #+#    #+#             */
-/*   Updated: 2026/11/25 19:28:38 by aosset-o         ###   ########.fr       */
+/*   Updated: 2026/11/30 17:00:31 by aosset-o         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,16 +14,14 @@
 
 int main(int ac, char *av[])
 {
-    PmergeMe sort(ac - 1);
+    PmergeMe sort;
     try
     {
-        sort.ParseInput(ac, av);
+        sort.run(ac, av);
+        sort.printPairs();
     }
     catch(const std::exception& e)
     {
         std::cerr << e.what() << '\n';
-    }
-    sort.CreateVec(av);
-    sort.SortPairs();
-    sort.PrintPairs();    
+    }    
 }

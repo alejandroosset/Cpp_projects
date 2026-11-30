@@ -6,7 +6,7 @@
 /*   By: aosset-o <aosset-o@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/21 18:57:47 by aosset-o          #+#    #+#             */
-/*   Updated: 2026/11/25 19:55:14 by aosset-o         ###   ########.fr       */
+/*   Updated: 2026/11/30 19:30:26 by aosset-o         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,28 +19,39 @@
 #include <deque>
 #include <limits>
 
-struct Element
-{
-    int value;
-    int id;            
-};
 class PmergeMe
 {
-    private:
-        int size;
-        std::vector<Element>vec;
-    public:
-        // Constructores y destructor
-        PmergeMe(int size);
-		~PmergeMe(void);
-        PmergeMe(PmergeMe const&);
-		PmergeMe&	operator=(PmergeMe const&);
+private:
+    struct Element
+    {
+        int value;
+        std::size_t id;
+    };
 
-        void ParseInput(int ac, char *av[]);
-        // Vector functions
-        void CreateVec (char *av[]);
-        void SortPairs();
-        void PrintPairs();
-        void FordJohnsonVec();
+    std::vector<Element> vec;
+    std::deque<Element> deque;
+    void CreateVec(int ac, char *av[]);
+    void SortPairs();
+    
+    //Vec functions
+    static std::size_t findInsertPosition(const std::vector<Element> &chain, std::size_t right, int value);
+    static std::size_t findElementPosition(const std::vector<Element> &chain, std::size_t id);
+    static void splitPairs(const std::vector<Element> &values, std::vector<Element> &Winners, std::vector<Element> &Losers);
+    static void buildPending(const std::vector<Element> &Winners, const std::vector<Element> &originalWinners,
+        const std::vector<Element> &Losers, std::vector<Element> &pending);
+    static void insertPending(std::vector<Element> &chain, const std::vector<Element> &pending, const std::vector<Element> &Winners);
+    static void sortVector(std::vector<Element> &values);
+    static void sortDeque(std::deque<Element> &values);
+
+public:
+    PmergeMe();
+    PmergeMe(const PmergeMe &other);
+    PmergeMe &operator=(const PmergeMe &other);
+    ~PmergeMe();
+
+    void run(int argc, char *argv[]);
+    void printPairs() const;
 };
+
+void ParseInput(int ac, char *av[]);
 #endif
