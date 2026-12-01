@@ -65,7 +65,7 @@ void PmergeMe::CreateVec(int ac, char *av[])
     }
 }
 
-void PmergeMe::SortPairs()
+void PmergeMe::SortPairsVec()
 {
     for (size_t i = 0; i + 1 < this->vec.size(); i += 2)
     {
@@ -79,7 +79,7 @@ void PmergeMe::SortPairs()
     }
 }
 
-std::size_t PmergeMe::findInsertPosition(const std::vector<Element> &chain, std::size_t right, int value)
+std::size_t PmergeMe::FindInsertPositionVec(const std::vector<Element> &chain, std::size_t right, int value)
 {
     std::size_t left = 0;
     while (left < right)
@@ -93,7 +93,7 @@ std::size_t PmergeMe::findInsertPosition(const std::vector<Element> &chain, std:
     return left;
 }
 
-std::size_t PmergeMe::findElementPosition(const std::vector<Element> &chain,
+std::size_t PmergeMe::FindElementPositionVec(const std::vector<Element> &chain,
     std::size_t id)
 {
     for (std::size_t i = 0; i < chain.size(); ++i)
@@ -104,7 +104,7 @@ std::size_t PmergeMe::findElementPosition(const std::vector<Element> &chain,
     return chain.size();
 }
 
-void PmergeMe::splitPairs(const std::vector<Element> &values, std::vector<Element> &Winners, std::vector<Element> &Losers)
+void PmergeMe::SplitPairsVec(const std::vector<Element> &values, std::vector<Element> &Winners, std::vector<Element> &Losers)
 {
     for (std::size_t i = 0; i + 1 < values.size(); i += 2)
     {
@@ -121,17 +121,17 @@ void PmergeMe::splitPairs(const std::vector<Element> &values, std::vector<Elemen
     }
 }
 
-void PmergeMe::buildPending(const std::vector<Element> &Winners, const std::vector<Element> &originalWinners, const std::vector<Element> &Losers, std::vector<Element> &pending)
+void PmergeMe::BuildPendingVec(const std::vector<Element> &Winners, const std::vector<Element> &originalWinners, const std::vector<Element> &Losers, std::vector<Element> &pending)
 {
     for (std::size_t i = 0; i < Winners.size(); ++i)
     {
-        const std::size_t pair = findElementPosition(originalWinners,
+        const std::size_t pair = FindElementPositionVec(originalWinners,
             Winners[i].id);
         pending.push_back(Losers[pair]);
     }
 }
 
-void PmergeMe::insertPending(std::vector<Element> &chain, const std::vector<Element> &pending, const std::vector<Element> &Winners)
+void PmergeMe::InsertPendingVec(std::vector<Element> &chain, const std::vector<Element> &pending, const std::vector<Element> &Winners)
 {
     std::size_t inserted = 1;
     std::size_t previousJacob = 1;
@@ -149,12 +149,12 @@ void PmergeMe::insertPending(std::vector<Element> &chain, const std::vector<Elem
 
             if (current < Winners.size())
             {
-                const std::size_t winner = findElementPosition(chain,
+                const std::size_t winner = FindElementPositionVec(chain,
                     Winners[current].id);
                 right = winner;
             }
 
-            const std::size_t position = findInsertPosition(chain,
+            const std::size_t position = FindInsertPositionVec(chain,
                 right, pending[current].value);
             chain.insert(chain.begin() + position, pending[current]);
         }
@@ -171,49 +171,50 @@ void PmergeMe::insertPending(std::vector<Element> &chain, const std::vector<Elem
     }
 }
 
-void PmergeMe::sortVector(std::vector<Element> &values)
+void PmergeMe::SortVector(std::vector<Element> &values)
 {
     if (values.size() < 2)
         return;
 
     std::vector<Element> Winners;
     std::vector<Element> Losers;
-    splitPairs(values, Winners, Losers);
+    SplitPairsVec(values, Winners, Losers);
 
     const std::vector<Element> originalWinners(Winners);
-    sortVector(Winners);
+    SortVector(Winners);
 
     std::vector<Element> pending;
-    buildPending(Winners, originalWinners, Losers, pending);
+    BuildPendingVec(Winners, originalWinners, Losers, pending);
 
     if (values.size() % 2 != 0)
         pending.push_back(values.back());
 
     std::vector<Element> chain(Winners);
     chain.insert(chain.begin(), pending[0]);
-    insertPending(chain, pending, Winners);
+    InsertPendingVec(chain, pending, Winners);
     values.swap(chain);
 }
 
-void PmergeMe::printPairs() const
+void PmergeMe::printVec() const
 {
-    for (size_t i = 0; i + 1 < this->vec.size(); i += 2)
-    {
-        if (this->vec[i].id == this->vec[i + 1].id)
-            std::cout << "Pair " << this->vec[i].id << ": "
-                      << this->vec[i].value << " "
-                      << this->vec[i + 1].value << '\n';
-    }
-
-    if (!this->vec.empty() && this->vec.back().id == 0)
-        std::cout << "Pair 0: " << this->vec.back().value << '\n';
+    for (size_t i = 0; i + 1 < this->vec.size(); i++)
+        std::cout << " " << this->vec[i].value ;
+    std::cout << std::endl;
 }
 
+// Deque functions
 void PmergeMe::run(int ac, char *av[])
 {
     ParseInput(ac, av);
     this->CreateVec(ac, av);
-    sortVector(this->vec);
-    for (std::size_t i = 0; i < this->vec.size(); i++)
-        std::cout << i << "Result: " << this->vec[i].id << ": " << this->vec[i].value << std::endl;
+
+    std::cout << "Before:";
+    const std::clock_t start = std::clock();
+    this->printVec();
+    SortVector(this->vec);
+    const std::clock_t end = std::clock();
+    std::cout << "After:";
+    this->printVec();
+    std::cout <<  "Time to proccess a range of " << this->vec.size() 
+    <<" elements with std::vector : " << 1000.0*(end - start) / CLOCKS_PER_SEC << " us" << std::endl;
 }

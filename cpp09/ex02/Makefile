@@ -6,7 +6,7 @@
 #    By: aosset-o <aosset-o@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/04/08 17:48:53 by aosset-o          #+#    #+#              #
-#    Updated: 2026/10/30 18:26:25 by aosset-o         ###   ########.fr        #
+#    Updated: 2026/12/01 17:01:50 by aosset-o         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -17,7 +17,7 @@ RESET = \033[0m
 CXX=c++
 CXXFLAGS=-Wall -Wextra -Werror -std=c++98 -Iincl
 
-NAME = sort
+NAME = PmergeMe
 SRC = src/main.cpp src/PmergeMe.cpp
 
 OBJ = $(SRC:.cpp=.o)
